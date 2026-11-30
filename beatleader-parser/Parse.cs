@@ -19,7 +19,10 @@ namespace beatleader_parser
 {
     public class Parse
     {
-        internal List<string> CharacteristicName = new() { "Standard", "NoArrows", "OneSaber", "360Degree", "90Degree", "Legacy", "Lightshow", "Lawless" };
+        // Why the last Try* method returned null, if it failed with an exception
+        public Exception? LastError { get; private set; }
+
+        internal List<string> CharacteristicName =new() { "Standard", "NoArrows", "OneSaber", "360Degree", "90Degree", "Legacy", "Lightshow", "Lawless" };
 
         internal bool IsInfoFile(string filename) {
             return filename.ToLower() == "info.dat";
@@ -237,8 +240,9 @@ namespace beatleader_parser
 
                 return v3;
             }
-            catch
+            catch (Exception e)
             {
+                LastError = e;
                 return null;
             }
         }
@@ -281,8 +285,9 @@ namespace beatleader_parser
 
                 return v3;
             }
-            catch
+            catch (Exception e)
             {
+                LastError = e;
                 return null;
             }
         }
@@ -310,8 +315,9 @@ namespace beatleader_parser
 
                 return v3;
             }
-            catch
+            catch (Exception e)
             {
+                LastError = e;
                 return null;
             }
         }
@@ -377,20 +383,26 @@ namespace beatleader_parser
 
                 return v3;
             }
-            catch
+            catch (Exception e)
             {
+                LastError = e;
                 return null;
             }
         }
         #nullable enable
         public BeatmapV3? TryLoadPath(string folderPath)
         {
+            LastError = null;
             try
             {
                 var infoContent = File.Exists($"{folderPath}/Info.dat") ? File.ReadAllText($"{folderPath}/Info.dat") : File.ReadAllText($"{folderPath}/info.dat");
 
                 var (info, audioData) = ParseInfo(infoContent, folderPath);
-                if (info == null) return null;
+                if (info == null)
+                {
+                    LastError = new InvalidDataException($"{folderPath}/Info.dat could not be parsed");
+                    return null;
+                }
 
                 BeatmapV3 v3 = new()
                 {
@@ -428,21 +440,27 @@ namespace beatleader_parser
 
                 return v3;
             }
-            catch
+            catch (Exception e)
             {
+                LastError = e;
                 return null;
             }
         }
 
         public BeatmapV3? TryLoadPath(string folderPath, string characteristic, string difficulty)
         {
+            LastError = null;
             try
             {
                 var infoContent = File.Exists($"{folderPath}/Info.dat") ? File.ReadAllText($"{folderPath}/Info.dat") : File.ReadAllText($"{folderPath}/info.dat");
 
                 var (info, audioData) = ParseInfo(infoContent, folderPath);
 
-                if (info == null) return null;
+                if (info == null)
+                {
+                    LastError = new InvalidDataException($"{folderPath}/Info.dat could not be parsed");
+                    return null;
+                }
 
                 BeatmapV3 v3 = new()
                 {
@@ -496,8 +514,9 @@ namespace beatleader_parser
 
                 return v3;
             }
-            catch
+            catch (Exception e)
             {
+                LastError = e;
                 return null;
             }
         }

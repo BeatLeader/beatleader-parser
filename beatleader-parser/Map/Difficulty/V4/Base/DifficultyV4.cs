@@ -1,4 +1,5 @@
-﻿using Parser.Map.Difficulty.V3.Base;
+﻿using Parser.Json;
+using Parser.Map.Difficulty.V3.Base;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
@@ -255,6 +256,7 @@ namespace Parser.Map.Difficulty.V4.Base
         [JsonPropertyName("n")]
         public int RandomBehavior { get; set; }
         [JsonPropertyName("s")]
+        [JsonConverter(typeof(LenientIntConverter))]
         public int RandomSeed { get; set; }
         [JsonPropertyName("l")]
         public float LimitPercent { get; set; }

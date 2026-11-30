@@ -1,4 +1,5 @@
-﻿using Parser.Map.Difficulty.V3.Base;
+﻿using Parser.Json;
+using Parser.Map.Difficulty.V3.Base;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
@@ -70,6 +71,7 @@ namespace Parser.Map.Difficulty.V3.Event.V3
         public int r { get; set; }
         public int c { get; set; }
         public int n { get; set; }
+        [JsonConverter(typeof(LenientIntConverter))]
         public int s { get; set; }
         public float l { get; set; }
         public int d { get; set; }
