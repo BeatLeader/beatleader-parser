@@ -3,10 +3,22 @@
 Loads Beat Saber maps into C# objects. V2, V3 and V4 maps all end up in the same V3 classes, with the time in seconds and the
 note jump speed (NJS) of every object filled in.
 
+## Usage
+
+Reference `beatleader-parser/Parser.csproj`, or build it with `dotnet build -c Release`.
+
 ```csharp
+using beatleader_parser;
+using Parser.Map;
+using Parser.Utils;
+
 var parser = new Parse();
 BeatmapV3? map = parser.TryLoadPath("path/to/extracted/map");
-if (map == null) Console.WriteLine(parser.LastError);
+if (map == null)
+{
+    Console.WriteLine(parser.LastError);
+    return;
+}
 
 foreach (DifficultySet difficulty in map.Difficulties)
     Console.WriteLine($"{difficulty.Characteristic} {difficulty.Difficulty}: {difficulty.Data.Notes.Count} notes, max score {difficulty.MaxScore()}");
@@ -20,6 +32,18 @@ foreach (DifficultySet difficulty in map.Difficulties)
 | `TryLoadDifficulty` | Content of the files of one difficulty |
 
 They return null when the map can't be loaded, and `LastError` says why.
+
+| In the map | |
+|---|---|
+| `Info` | `Info.dat`, in its V2 form |
+| `SongLength` | Seconds, 0 for a folder without the song |
+| `Difficulties` | Each one's `Characteristic`, `Difficulty`, `BeatMap` (its part of `Info.dat`) and `Data` |
+| `Data` | `Notes`, `Bombs`, `Walls`, `Arcs`, `Chains`, `Lights`, BPM, NJS and rotation events... |
+
+Every object has its time in `Beats` (as in the file), `Seconds`, and `BpmTime` (beats at the song's BPM, without the BPM changes).
+
+Other tools: `difficulty.MaxScore()` and `MaxScoreGraph()`, `map.Mirror()` for left handed players, `Timescale.Create(...)` to convert
+other beats and seconds.
 
 ## Structure
 
@@ -39,4 +63,4 @@ They return null when the map can't be loaded, and `LastError` says why.
 - Wall and note positions from 1000 or -1000 are Mapping Extensions positions, in thousandths of a column or row.
 - V4 spawn rotations aren't converted.
 
-The library targets netstandard2.0, netstandard2.1 and .NET Framework 4.8, as it is also used inside ChroMapper.
+The library targets netstandard2.0, netstandard2.1 and .NET Framework 4.8, as it is also used inside ChroMapper: newer C# and .NET features aren't available.
