@@ -1,9 +1,7 @@
-﻿using Parser.Map.Difficulty.V3.Base;
-using System.Drawing;
+using Parser.Map.Difficulty.V3.Base;
 
-namespace Parser.Map.Difficulty.V3.Grid
+namespace Parser.Map.Difficulty.V3.Grid;
+
+public class Bomb : BeatmapGridObject
 {
-    public class Bomb : BeatmapGridObject
-    {
-    }
 }

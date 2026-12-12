@@ -1,124 +1,104 @@
-﻿using Parser.Json;
+using Parser.Json;
 using Parser.Map.Difficulty.V3.Base;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
-namespace Parser.Map.Difficulty.V3.Event.V3
+namespace Parser.Map.Difficulty.V3.Event.V3;
+
+/// <summary>Color events of a group of lights.</summary>
+public class Lightcoloreventboxgroup : BeatmapObject
 {
-    public class Lightcoloreventboxgroup : BeatmapObject
-    {
-        [JsonPropertyName("g")]
-        public int Group { get; set; }
-        [JsonPropertyName("e")]
-        public List<E> EventBoxGroup { get; set; }
+    [JsonPropertyName("g")]
+    public int Group { get; set; }
+    [JsonPropertyName("e")]
+    public List<E> EventBoxGroup { get; set; }
 
-        public override bool Equals(object obj)
-        {
-            return obj is Lightcoloreventboxgroup lightcoloreventboxgroup &&
-                   base.Equals(obj) &&
-                   Beats == lightcoloreventboxgroup.Beats &&
-                   Group == lightcoloreventboxgroup.Group &&
-                   EqualityComparer<List<E>>.Default.Equals(EventBoxGroup, lightcoloreventboxgroup.EventBoxGroup);
-        }
+    public override bool Equals(object? obj) => obj is Lightcoloreventboxgroup other && base.Equals(obj) &&
+        (Group, EventBoxGroup) ==
+        (other.Group, other.EventBoxGroup);
 
-        public override int GetHashCode()
-        {
-            int hashCode = 893042503;
-            hashCode = hashCode * -1521134295 + base.GetHashCode();
-            hashCode = hashCode * -1521134295 + Beats.GetHashCode();
-            hashCode = hashCode * -1521134295 + Group.GetHashCode();
-            hashCode = hashCode * -1521134295 + EqualityComparer<List<E>>.Default.GetHashCode(EventBoxGroup);
-            return hashCode;
-        }
-    }
+    public override int GetHashCode() => (base.GetHashCode(), Group, EventBoxGroup).GetHashCode();
+}
 
-    public class E
-    {
-        [JsonPropertyName("f")]
-        public F Filter { get; set; }
-        public float w { get; set; }
-        public int d { get; set; }
-        public float r { get; set; }
-        public int t { get; set; }
-        public int b { get; set; }
-        public int i { get; set; }
-        public List<E1> e { get; set; }
+/// <summary>Event box: the lights it filters and how the events are spread over them.</summary>
+public class E
+{
+    /// <summary>Lights of the group the events are for</summary>
+    [JsonPropertyName("f")]
+    public F Filter { get; set; }
+    /// <summary>Beat distribution</summary>
+    public float w { get; set; }
+    /// <summary>Beat distribution type</summary>
+    public int d { get; set; }
+    /// <summary>Brightness distribution</summary>
+    public float r { get; set; }
+    /// <summary>Brightness distribution type</summary>
+    public int t { get; set; }
+    /// <summary>Whether the distribution affects the box's first event</summary>
+    public int b { get; set; }
+    /// <summary>Easing of the brightness distribution</summary>
+    public int i { get; set; }
+    /// <summary>Events</summary>
+    public List<E1> e { get; set; }
 
-        public override bool Equals(object obj)
-        {
-            if (obj == null || GetType() != obj.GetType())
-            {
-                return false;
-            }
+    public override bool Equals(object? obj) => obj is E other &&
+        (Filter, w, d, r, t, b, i, e) ==
+        (other.Filter, other.w, other.d, other.r, other.t, other.b, other.i, other.e);
 
-            E otherEvent = (E)obj;
-            return Equals(Filter, otherEvent.Filter) &&
-                   Equals(w, otherEvent.w) &&
-                   Equals(d, otherEvent.d) &&
-                   Equals(r, otherEvent.r) &&
-                   Equals(t, otherEvent.t) &&
-                   Equals(b, otherEvent.b) &&
-                   Equals(i, otherEvent.i) &&
-                   Equals(e, otherEvent.e);
-        }
-    }
+    public override int GetHashCode() => (Filter, w, d, r, t, b, i, e).GetHashCode();
+}
 
-    public class F
-    {
-        public int f { get; set; }
-        public int p { get; set; }
-        public int t { get; set; }
-        public int r { get; set; }
-        public int c { get; set; }
-        public int n { get; set; }
-        [JsonConverter(typeof(LenientIntConverter))]
-        public int s { get; set; }
-        public float l { get; set; }
-        public int d { get; set; }
+/// <summary>Index filter: which lights of a group are used, and in which order.</summary>
+public class F
+{
+    /// <summary>Type: 1 division, 2 step and offset</summary>
+    public int f { get; set; }
+    /// <summary>First parameter of the type</summary>
+    public int p { get; set; }
+    /// <summary>Second parameter of the type</summary>
+    public int t { get; set; }
+    /// <summary>Whether the order is reversed</summary>
+    public int r { get; set; }
+    /// <summary>Chunks</summary>
+    public int c { get; set; }
+    /// <summary>Random behavior</summary>
+    public int n { get; set; }
+    /// <summary>Random seed</summary>
+    [JsonConverter(typeof(LenientIntConverter))]
+    public int s { get; set; }
+    /// <summary>Limit percentage</summary>
+    public float l { get; set; }
+    /// <summary>Limit behavior</summary>
+    public int d { get; set; }
 
-        public override bool Equals(object obj)
-        {
-            if (obj == null || GetType() != obj.GetType())
-            {
-                return false;
-            }
+    public override bool Equals(object? obj) => obj is F other &&
+        (f, p, t, r, c, n, s, l, d) ==
+        (other.f, other.p, other.t, other.r, other.c, other.n, other.s, other.l, other.d);
 
-            F otherEvent = (F)obj;
-            return Equals(f, otherEvent.f) &&
-                   Equals(p, otherEvent.p) &&
-                   Equals(t, otherEvent.t) &&
-                   Equals(r, otherEvent.r) &&
-                   Equals(c, otherEvent.c) &&
-                   Equals(n, otherEvent.n) &&
-                   Equals(s, otherEvent.s) &&
-                   Equals(l, otherEvent.l) &&
-                   Equals(d, otherEvent.d);
-        }
-    }
+    public override int GetHashCode() => (f, p, t, r, c, n, s, l, d).GetHashCode();
+}
 
-    public class E1
-    {
-        public float b { get; set; }
-        public int c { get; set; }
-        public float s { get; set; }
-        public int i { get; set; }
-        public int f { get; set; }
-        public float sb { get; set; }
-        public int sf { get; set; }
+/// <summary>Color event.</summary>
+public class E1
+{
+    /// <summary>Beat, from the one of the group</summary>
+    public float b { get; set; }
+    /// <summary>Color</summary>
+    public int c { get; set; }
+    /// <summary>Brightness</summary>
+    public float s { get; set; }
+    /// <summary>Transition: 0 instant, 1 transition, 2 extend</summary>
+    public int i { get; set; }
+    /// <summary>Strobe frequency</summary>
+    public int f { get; set; }
+    /// <summary>Strobe brightness</summary>
+    public float sb { get; set; }
+    /// <summary>Strobe fade</summary>
+    public int sf { get; set; }
 
-        public override bool Equals(object obj)
-        {
-            if (obj == null || GetType() != obj.GetType())
-            {
-                return false;
-            }
+    public override bool Equals(object? obj) => obj is E1 other &&
+        (b, c, s, i, f, sb, sf) ==
+        (other.b, other.c, other.s, other.i, other.f, other.sb, other.sf);
 
-            E1 otherEvent = (E1)obj;
-            return Equals(b, otherEvent.b) &&
-                   Equals(c, otherEvent.c) &&
-                   Equals(s, otherEvent.s) &&
-                   Equals(i, otherEvent.i) &&
-                   Equals(f, otherEvent.f);
-        }
-    }
+    public override int GetHashCode() => (b, c, s, i, f, sb, sf).GetHashCode();
 }

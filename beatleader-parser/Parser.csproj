@@ -1,11 +1,12 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFrameworks>netstandard2.0;netstandard2.1;net48</TargetFrameworks>
     <RootNamespace>beatleader_parser</RootNamespace>
     <LangVersion>10.0</LangVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <NoWarn>$(NoWarn);1591</NoWarn>
+    <!-- 1591: missing XML comments, 8618: map classes are filled by the JSON reader -->
+    <NoWarn>$(NoWarn);1591;8618</NoWarn>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 

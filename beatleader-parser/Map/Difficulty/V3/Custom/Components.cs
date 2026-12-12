@@ -1,7 +1,6 @@
-﻿namespace Parser.Map.Difficulty.V3.Custom
+namespace Parser.Map.Difficulty.V3.Custom;
+
+public class Components
 {
-    public class Components
-    {
-        public Bloomfogenvironment BloomFogEnvironment { get; set; }
-    }
+    public Bloomfogenvironment BloomFogEnvironment { get; set; }
 }
